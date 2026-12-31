@@ -1,11 +1,13 @@
 // Cloudflare settings for the Prarthana Bhavan members app (app.prarthanabhavan.com).
 // The files in "public" are the app. src/worker.mjs only answers /api/... (church notifications)
 // and runs the Bible Quiz reminder check every 15 minutes.
+// keep_vars: the keys you add in Cloudflare (VAPID_KEY and others) stay when GitHub updates the app.
 {
   "name": "app",
   "main": "src/worker.mjs",
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
   "triggers": { "crons": ["*/15 * * * *"] },
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
